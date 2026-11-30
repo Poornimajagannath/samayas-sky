@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8fd4ee">
+  <meta name="description" content="Samaya's sky. A quiet window on this phone.">
+  <title>Samaya's Sky</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238fd4ee'/%3E%3Ccircle cx='16' cy='14' r='6' fill='%23ffe08a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var hourParam = new URLSearchParams(location.search).get("hour");
+      var hour = null;
+      if (hourParam !== null && /^\d{1,2}$/.test(hourParam)) hour = Number(hourParam);
+      if (hour === null || hour < 0 || hour > 23) {
+        try {
+          hour = Number(new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Los_Angeles",
+            hour: "2-digit",
+            hourCycle: "h23"
+          }).format(new Date()));
+        } catch (e) {
+          hour = 10;
+        }
+      }
+      if (hour === 24) hour = 0;
+      document.documentElement.dataset.time = hour >= 18 ? "night" : "day";
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <p class="boot-fail">This sky needs JavaScript. Nothing is sent away.</p>
+  </noscript>
+  <div id="app">
+    <main class="window" data-sky="open" data-phase="full">
+      <div class="wash wash-open"></div>
+      <div class="wash wash-sun"></div>
+      <div class="wash wash-cloud"></div>
+      <div class="wash wash-rain"></div>
+      <div class="wash wash-moon"></div>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="beam-slot" aria-hidden="true"><div class="beams"></div></div>
+      <div class="sun-disc" aria-hidden="true"></div>
+      <div class="cloud-bank" aria-hidden="true">
+        <div class="puff puff-a"></div>
+        <div class="puff puff-b"></div>
+        <div class="puff puff-c"></div>
+      </div>
+      <div class="stars" aria-hidden="true"></div>
+      <button type="button" class="sky-moon" aria-label="Sky moon">
+        <span class="moon-art">
+          <span class="moon-disc">
+            <span class="moon-lit"></span>
+            <span class="moon-shadow"></span>
+          </span>
+          <span class="moon-cloud" aria-hidden="true"></span>
+        </span>
+      </button>
+      <svg class="hills" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" opacity="0.55" d="M0 78 C70 36 130 96 210 64 C290 32 340 88 400 52 L400 160 L0 160 Z"></path>
+        <path fill="currentColor" d="M0 108 C90 74 150 124 250 98 C320 80 360 112 400 100 L400 160 L0 160 Z"></path>
+      </svg>
+      <div class="water-line" aria-hidden="true"></div>
+      <div class="rain" aria-hidden="true"></div>
+      <div class="ripples" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="glass" aria-hidden="true"></div>
+      <div class="settle" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <path fill="#ffe08a" d="M32 4l4 16 16 4-16 4-4 16-4-16-16-4 16-4z"></path>
+          <circle cx="32" cy="32" r="5" fill="#fff4a8"></circle>
+        </svg>
+      </div>
+      <div class="sill">
+        <button type="button" class="token" data-choice="sun" aria-label="Sun">
+          <svg class="token-art" viewBox="0 0 80 80" aria-hidden="true">
+            <g stroke="#e09a2e" stroke-width="4" stroke-linecap="round">
+              <path d="M40 8v10M40 62v10M8 40h10M62 40h10M16 16l8 8M56 56l8 8M64 16l-8 8M24 56l-8 8"></path>
+            </g>
+            <circle cx="40" cy="40" r="16" fill="#ffe08a"></circle>
+            <circle cx="34" cy="34" r="6" fill="#fff4a8"></circle>
+          </svg>
+        </button>
+        <button type="button" class="token" data-choice="cloud" aria-label="Cloud">
+          <svg class="token-art" viewBox="0 0 80 80" aria-hidden="true">
+            <ellipse cx="40" cy="58" rx="22" ry="5" fill="#9bb8c6" opacity="0.35"></ellipse>
+            <circle cx="30" cy="40" r="12" fill="#f7fbfe"></circle>
+            <circle cx="46" cy="36" r="16" fill="#f7fbfe"></circle>
+            <circle cx="58" cy="42" r="11" fill="#e7f2f7"></circle>
+            <rect x="24" y="40" width="36" height="16" rx="8" fill="#f7fbfe"></rect>
+          </svg>
+        </button>
+        <button type="button" class="token" data-choice="rain" aria-label="Rain">
+          <svg class="token-art" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="30" cy="32" r="11" fill="#e7f1f6"></circle>
+            <circle cx="46" cy="28" r="14" fill="#f7fbfe"></circle>
+            <rect x="22" y="32" width="36" height="14" rx="7" fill="#e7f1f6"></rect>
+            <path fill="#5aa0c8" d="M26 50c1.6 4 2.6 6 2.6 7.4a2.6 2.6 0 0 1-5.2 0C23.4 56 24.4 54 26 50z"></path>
+            <path fill="#3d87b0" d="M40 52c1.8 4.4 2.8 6.4 2.8 8a2.8 2.8 0 0 1-5.6 0C37.2 58.4 38.2 56.4 40 52z"></path>
+            <path fill="#5aa0c8" d="M54 50c1.6 4 2.6 6 2.6 7.4a2.6 2.6 0 0 1-5.2 0C51.4 56 52.4 54 54 50z"></path>
+          </svg>
+        </button>
+        <button type="button" class="token" data-choice="moon" aria-label="Moon">
+          <svg class="token-art" viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <mask id="moon-token">
+                <rect width="80" height="80" fill="#fff"></rect>
+                <circle cx="50" cy="36" r="14" fill="#000"></circle>
+              </mask>
+            </defs>
+            <circle cx="36" cy="40" r="18" fill="#ffe08a" mask="url(#moon-token)"></circle>
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="hold" aria-label="Parent corner">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="58" cy="22" r="12" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.45"></circle>
+          <circle class="hold-progress" cx="58" cy="22" r="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 58 22)"></circle>
+          <circle cx="58" cy="22" r="2.5" fill="currentColor"></circle>
+        </svg>
+      </button>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
